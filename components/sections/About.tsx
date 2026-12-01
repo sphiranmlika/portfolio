@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Award } from "lucide-react";
+import { ArrowRight, Award } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { skillCategories } from "@/data/skills";
 import { certificates } from "@/data/certificates";
@@ -45,9 +45,9 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: 3D Flip Portrait Card - Fixed Consistent Position Across All Tabs */}
-          <div className="lg:col-span-5 flex justify-center relative lg:pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: 3D Flip Portrait Card - Vertically Centered & Compact */}
+          <div className="lg:col-span-4 flex justify-center relative">
             {/* Subtle Ambient Burgundy Backlight behind Portrait Card */}
             <div
               aria-hidden="true"
@@ -58,7 +58,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
               }}
             />
             <div
-              className={`card-flip-wrapper w-full max-w-xs sm:max-w-sm aspect-[4/5] cursor-pointer ${
+              className={`card-flip-wrapper w-full max-w-[240px] sm:max-w-[270px] lg:max-w-[295px] aspect-[4/5] cursor-pointer ${
                 isFlipped ? "is-flipped" : ""
               }`}
               onClick={() => setIsFlipped((prev) => !prev)}
@@ -102,8 +102,8 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
             </div>
           </div>
 
-        {/* Right Column: Tabbed Content Container */}
-        <div className="lg:col-span-7 flex flex-col">
+        {/* Right Column: Wider Tabbed Content Container with Consistent Height */}
+        <div className="lg:col-span-8 flex flex-col justify-start lg:min-h-[500px]">
           {/* Editorial Section Heading - Sejajar Vertikal dengan Isi About Me */}
           <div className="mb-6 sm:mb-8">
             <h2 className="heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-[2px] font-light text-[#f5ebe0] lowercase leading-none inline-flex items-center gap-2.5 sm:gap-4 flex-wrap">
@@ -172,7 +172,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
               <p className="text-xs tracking-[1.5px] uppercase text-[#f5ebe0]/60 font-sans">
                 Core Technologies & Tools
               </p>
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4">
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
                 {skillCategories.flatMap((cat) => cat.skills).map((skill) => (
                   <div
                     key={skill.name}
@@ -204,48 +204,49 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
             </div>
           )}
 
-          {/* Tab 3: Certifications Highlights */}
+          {/* Tab 3: Certifications Highlights - Reference Style */}
           {currentTab === "cert" && (
-            <div className="animate-fadeIn space-y-4">
-              <p className="text-xs tracking-[1.5px] uppercase text-[#f5ebe0]/60 font-sans mb-4">
+            <div className="animate-fadeIn space-y-6">
+              <p className="text-xs tracking-[1.5px] uppercase text-[#f5ebe0]/60 font-sans">
                 Featured Certifications & Credentials
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {certificates.slice(0, 4).map((cert) => (
-                  <div
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                {certificates.map((cert) => (
+                  <a
                     key={cert.id}
-                    className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
+                    href={cert.credentialUrl ?? "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl sm:rounded-2xl overflow-hidden bg-[#141414]/90 border border-white/[0.08] hover:border-white/25 hover:-translate-y-1 transition-all duration-300 group flex flex-col shadow-lg"
                   >
-                    <div>
-                      <div className="flex items-center justify-between text-[11px] text-[#f5ebe0]/50 tracking-[1px] uppercase mb-2">
-                        <span>{cert.issuer}</span>
-                        <span>{cert.issueDate}</span>
-                      </div>
-                      <h4 className="font-heading text-lg font-light text-[#f5ebe0] leading-snug">
-                        {cert.title}
-                      </h4>
-                      <p className="text-xs text-[#f5ebe0]/60 line-clamp-2 mt-2 font-sans">
-                        {cert.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 mt-3 border-t border-white/[0.06] flex items-center justify-between">
-                      <span className="text-[10px] text-[#f5ebe0]/40 font-mono">
-                        {cert.credentialId ?? "Verified"}
-                      </span>
-                      {cert.credentialUrl && (
-                        <a
-                          href={cert.credentialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs text-[#f5ebe0] hover:text-white transition-colors"
-                        >
-                          <span>Credential</span>
-                          <ExternalLink className="w-3 h-3 text-[#7a0c12]" />
-                        </a>
+                    {/* Top Certificate Preview Image */}
+                    <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
+                      {cert.image ? (
+                        <Image
+                          src={cert.image}
+                          alt={cert.title}
+                          fill
+                          className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                          sizes="(max-width: 768px) 100vw, 320px"
+                          unoptimized
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[#1a1a1a]">
+                          <Award className="w-8 h-8 text-[#7a0c12]" />
+                        </div>
                       )}
                     </div>
-                  </div>
+
+                    {/* Bottom Clean Title & Issuer */}
+                    <div className="p-4 flex-1 flex flex-col justify-center text-left">
+                      <h4 className="font-sans text-sm font-medium text-[#f5ebe0] leading-snug group-hover:text-white transition-colors line-clamp-2">
+                        {cert.title}
+                      </h4>
+                      <p className="font-sans text-xs text-[#f5ebe0]/55 mt-1.5">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                  </a>
                 ))}
               </div>
 
