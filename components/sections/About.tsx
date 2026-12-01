@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
+import { Award } from "lucide-react";
 import { personalInfo } from "@/data/personal";
 import { skillCategories } from "@/data/skills";
 import { certificates } from "@/data/certificates";
@@ -45,9 +44,9 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: 3D Flip Portrait Card - Vertically Centered & Compact */}
-          <div className="lg:col-span-4 flex justify-center relative">
+          <div className="lg:col-span-4 flex justify-center relative lg:mt-[180px]">
             {/* Subtle Ambient Burgundy Backlight behind Portrait Card */}
             <div
               aria-hidden="true"
