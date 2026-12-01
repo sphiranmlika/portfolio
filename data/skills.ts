@@ -151,6 +151,11 @@ export const skillCategories: SkillCategory[] = [
         description: "UI/UX wireframing, interactive prototyping, dan atomic design system.",
       },
       {
+        name: "Postman",
+        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+        description: "Pengujian endpoint REST API, manajemen koleksi, dan validasi respons backend.",
+      },
+      {
         name: "AutoCAD",
         iconUrl: "https://cdn.simpleicons.org/autodesk/E5173F",
         description: "Pemodelan teknis 2D dan perancangan gambar presisi tinggi.",

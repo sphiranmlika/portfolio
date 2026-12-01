@@ -27,54 +27,80 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
   };
 
   return (
-    <section id="about" className="py-24 sm:py-32 relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left Column: 3D Flip Portrait Card - Vertically Centered */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div
-            className={`card-flip-wrapper w-full max-w-xs sm:max-w-sm aspect-[4/5] cursor-pointer ${
-              isFlipped ? "is-flipped" : ""
-            }`}
-            onClick={() => setIsFlipped((prev) => !prev)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setIsFlipped((prev) => !prev);
-              }
-            }}
-            aria-label="Kartu profil interaktif, klik untuk membalik"
-          >
-            <div className="card-flip-inner relative w-full h-full">
-              {/* Front Face: Flip Pertama (Foto 1 - Portrait Selfie HD) */}
-              <div className="card-face absolute inset-0 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0a0a0a] select-none shadow-2xl">
-                <Image
-                  src="/images/profile/portrait.webp"
-                  alt={`Potret ${personalInfo.name}`}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  priority
-                  unoptimized
-                />
-              </div>
+    <section id="about" className="relative py-24 sm:py-32 overflow-x-clip">
+      {/* Subtle Editorial Section Divider */}
+      <div aria-hidden="true" className="absolute top-0 inset-x-0 flex justify-center pointer-events-none">
+        <div className="w-full max-w-5xl h-px bg-gradient-to-r from-transparent via-[#f5ebe0]/15 to-transparent" />
+        <div className="absolute top-0 w-48 h-px bg-gradient-to-r from-transparent via-[#7a0c12]/70 to-transparent blur-[0.5px]" />
+      </div>
 
-              {/* Back Face: Flip Kedua (Foto 2 - Outdoor Daylight HD) */}
-              <div className="card-face card-back absolute inset-0 rounded-2xl overflow-hidden border border-white/[0.12] bg-[#0a0a0a] select-none shadow-2xl">
-                <Image
-                  src="/images/profile/portrait-sunset.webp"
-                  alt={`${personalInfo.name} Outdoor`}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  priority
-                  unoptimized
-                />
+      {/* Organic Top Transition Glow from Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-44 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 100% at 50% 0%, rgba(76, 5, 9, 0.16) 0%, transparent 100%)",
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Column: 3D Flip Portrait Card - Vertically Centered */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            {/* Subtle Ambient Burgundy Backlight behind Portrait Card */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] h-[115%] rounded-full opacity-75 blur-[110px] sm:blur-[120px] -z-10"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(122, 12, 18, 0.25) 0%, rgba(76, 5, 9, 0.14) 48%, transparent 74%)",
+              }}
+            />
+            <div
+              className={`card-flip-wrapper w-full max-w-xs sm:max-w-sm aspect-[4/5] cursor-pointer ${
+                isFlipped ? "is-flipped" : ""
+              }`}
+              onClick={() => setIsFlipped((prev) => !prev)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setIsFlipped((prev) => !prev);
+                }
+              }}
+              aria-label="Kartu profil interaktif, klik untuk membalik"
+            >
+              <div className="card-flip-inner relative w-full h-full">
+                {/* Front Face: Flip Pertama (Foto 1 - Portrait Selfie HD) */}
+                <div className="card-face absolute inset-0 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0a0a0a] select-none shadow-2xl">
+                  <Image
+                    src="/images/profile/portrait.webp"
+                    alt={`Potret ${personalInfo.name}`}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    priority
+                    unoptimized
+                  />
+                </div>
+
+                {/* Back Face: Flip Kedua (Foto 2 - Sunset HD) */}
+                <div className="card-face card-back absolute inset-0 rounded-2xl overflow-hidden border border-white/[0.12] bg-[#0a0a0a] select-none shadow-2xl">
+                  <Image
+                    src="/images/profile/portrait-sunset.webp"
+                    alt={`${personalInfo.name} Sunset`}
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    priority
+                    unoptimized
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
         {/* Right Column: Tabbed Content Container */}
         <div className="lg:col-span-7 flex flex-col">
@@ -236,6 +262,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
             </div>
           )}
         </div>
+      </div>
       </div>
     </section>
   );
