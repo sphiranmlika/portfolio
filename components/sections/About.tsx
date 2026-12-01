@@ -46,7 +46,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: 3D Flip Portrait Card - Vertically Centered & Compact */}
-          <div className="lg:col-span-4 flex justify-center relative lg:mt-[180px]">
+          <div className="lg:col-span-4 flex justify-center relative lg:mt-[clamp(9rem,14vw,11.25rem)]">
             {/* Subtle Ambient Burgundy Backlight behind Portrait Card */}
             <div
               aria-hidden="true"
@@ -57,7 +57,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
               }}
             />
             <div
-              className={`card-flip-wrapper w-full max-w-[240px] sm:max-w-[270px] lg:max-w-[295px] aspect-[4/5] cursor-pointer ${
+              className={`card-flip-wrapper w-full max-w-[240px] sm:max-w-[270px] lg:max-w-[295px] aspect-[4/5] cursor-pointer transition-[filter] duration-500 hover:drop-shadow-[0_0_24px_rgba(122,12,18,0.35)] ${
                 isFlipped ? "is-flipped" : ""
               }`}
               onClick={() => setIsFlipped((prev) => !prev)}
@@ -175,7 +175,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
                 {skillCategories.flatMap((cat) => cat.skills).map((skill) => (
                   <div
                     key={skill.name}
-                    className="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.07] hover:border-white/25 hover:-translate-y-1 transition-all duration-300 text-center cursor-default group"
+                    className="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl hover:bg-white/[0.07] hover:border-[#7a0c12]/60 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(122,12,18,0.12)] transition-all duration-300 text-center cursor-default group"
                     title={skill.description}
                   >
                     <div className="w-7 h-7 sm:w-8 sm:h-8 relative flex items-center justify-center">
@@ -215,8 +215,8 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
                     key={cert.id}
                     href={cert.credentialUrl ?? "#"}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl sm:rounded-2xl overflow-hidden bg-[#141414]/90 border border-white/[0.08] hover:border-white/25 hover:-translate-y-1 transition-all duration-300 group flex flex-col shadow-lg"
+                    rel="noopener noreferrer"                
+                    className="rounded-xl sm:rounded-2xl overflow-hidden bg-[#141414]/90 border border-white/[0.08] hover:border-[#7a0c12]/60 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(122,12,18,0.15)] transition-all duration-300 group flex flex-col shadow-lg"
                   >
                     {/* Top Certificate Preview Image */}
                     <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
