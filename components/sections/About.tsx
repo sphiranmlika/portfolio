@@ -250,7 +250,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
                 ))}
               </div>
 
-              <div className="pt-2">
+              {/* <div className="pt-2">
                 <Link
                   href="/certifications"
                   className="inline-flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[2px] font-sans text-[#f5ebe0] hover:text-white group border-b border-[#7a0c12] pb-1"
@@ -259,7 +259,7 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
                   <span>View All Certifications ({certificates.length})</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform text-[#7a0c12]" />
                 </Link>
-              </div>
+              </div> */}
             </div>
           )}
         </div>
