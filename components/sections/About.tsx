@@ -45,9 +45,9 @@ export function About({ activeTab: controlledTab, onTabChange }: AboutProps) {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: 3D Flip Portrait Card - Vertically Centered */}
-          <div className="lg:col-span-5 flex justify-center relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: 3D Flip Portrait Card - Fixed Consistent Position Across All Tabs */}
+          <div className="lg:col-span-5 flex justify-center relative lg:pt-12">
             {/* Subtle Ambient Burgundy Backlight behind Portrait Card */}
             <div
               aria-hidden="true"
